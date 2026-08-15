@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#09070b" />
+
+    <meta
+      name="description"
+      content="A little birthday surprise for Mantasha — from her Gusse Ki Dukaan."
+    />
+
+    <title>One Last Surprise — Manna ❤️</title>
+
+    <!-- =====================================================
+         FONTS
+         ===================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- =====================================================
+         GLOBAL CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="../CSS/style.css" />
+
+    <link rel="stylesheet" href="../CSS/responsive.css" />
+
+    <style>
+      /* =====================================================
+           SURPRISE PAGE
+           ===================================================== */
+
+      .surprise-page {
+        position: relative;
+
+        min-height: 100vh;
+
+        overflow: hidden;
+
+        background:
+          radial-gradient(
+            circle at 50% 35%,
+            rgba(255, 111, 159, 0.1),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 20% 80%,
+            rgba(255, 255, 255, 0.025),
+            transparent 25%
+          ),
+          #09070b;
+      }
+
+      /* =====================================================
+           MAIN STAGE
+           ===================================================== */
+
+      .surprise-stage {
+        position: relative;
+
+        z-index: 3;
+
+        min-height: 100vh;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 120px 20px;
+
+        text-align: center;
+      }
+
+      .surprise-content {
+        width: min(850px, 100%);
+      }
+
+      /* =====================================================
+           INITIAL STATE
+           ===================================================== */
+
+      .surprise-intro {
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .surprise-page.revealed .surprise-intro {
+        opacity: 0;
+
+        transform: translateY(-35px) scale(0.97);
+
+        pointer-events: none;
+      }
+
+      .surprise-eyebrow {
+        margin-bottom: 22px;
+
+        color: rgba(255, 111, 159, 0.85);
+
+        font-size: 9px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.32em;
+
+        text-transform: uppercase;
+      }
+
+      .surprise-intro h1 {
+        margin: 0;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(42px, 8vw, 88px);
+
+        font-weight: 400;
+
+        line-height: 0.98;
+
+        letter-spacing: -0.04em;
+      }
+
+      .surprise-intro h1 em {
+        color: #ff6f9f;
+      }
+
+      .surprise-intro p {
+        max-width: 520px;
+
+        margin: 28px auto 40px;
+
+        color: rgba(255, 255, 255, 0.48);
+
+        font-size: 13px;
+
+        line-height: 1.9;
+      }
+
+      /* =====================================================
+           SURPRISE BUTTON
+           ===================================================== */
+
+      .reveal-button {
+        position: relative;
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        min-width: 220px;
+
+        height: 56px;
+
+        padding: 0 30px;
+
+        border: 1px solid rgba(255, 111, 159, 0.35);
+
+        border-radius: 999px;
+
+        background: rgba(255, 111, 159, 0.08);
+
+        color: #fff;
+
+        font-family: "DM Sans", sans-serif;
+
+        font-size: 11px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.14em;
+
+        text-transform: uppercase;
+
+        cursor: pointer;
+
+        overflow: hidden;
+
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .reveal-button::before {
+        content: "";
+
+        position: absolute;
+
+        inset: 0;
+
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.12),
+          transparent
+        );
+
+        transform: translateX(-100%);
+
+        transition: transform 0.7s ease;
+      }
+
+      .reveal-button:hover {
+        transform: translateY(-3px);
+
+        border-color: rgba(255, 111, 159, 0.7);
+
+        background: rgba(255, 111, 159, 0.14);
+      }
+
+      .reveal-button:hover::before {
+        transform: translateX(100%);
+      }
+
+      .reveal-button span {
+        position: relative;
+
+        z-index: 2;
+      }
+
+      /* =====================================================
+           REVEAL CONTENT
+           ===================================================== */
+
+      .birthday-reveal {
+        position: absolute;
+
+        inset: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 30px;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: scale(0.94);
+
+        transition:
+          opacity 0.9s ease,
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.9s ease;
+      }
+
+      .surprise-page.revealed .birthday-reveal {
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: scale(1);
+      }
+
+      .birthday-reveal-inner {
+        width: min(950px, 100%);
+      }
+
+      /* =====================================================
+           REVEAL DATE
+           ===================================================== */
+
+      .reveal-date {
+        margin-bottom: 25px;
+
+        color: rgba(255, 255, 255, 0.38);
+
+        font-size: 9px;
+
+        letter-spacing: 0.32em;
+
+        text-transform: uppercase;
+      }
+
+      .reveal-date span {
+        color: #ff6f9f;
+      }
+
+      /* =====================================================
+           BIG AGE / YEAR
+           ===================================================== */
+
+      .birthday-number {
+        color: rgba(255, 255, 255, 0.025);
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(100px, 22vw, 260px);
+
+        font-weight: 400;
+
+        line-height: 0.7;
+
+        letter-spacing: -0.08em;
+
+        user-select: none;
+      }
+
+      /* =====================================================
+           MAIN BIRTHDAY TEXT
+           ===================================================== */
+
+      .birthday-reveal h2 {
+        position: relative;
+
+        margin: 0;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(48px, 9vw, 105px);
+
+        font-weight: 400;
+
+        line-height: 0.95;
+
+        letter-spacing: -0.05em;
+      }
+
+      .birthday-reveal h2 span {
+        display: block;
+
+        color: #ff6f9f;
+
+        font-style: italic;
+      }
+
+      .reveal-subtitle {
+        max-width: 550px;
+
+        margin: 28px auto 0;
+
+        color: rgba(255, 255, 255, 0.55);
+
+        font-size: 13px;
+
+        line-height: 1.9;
+      }
+
+      /* =====================================================
+           PHILTASHA REVEAL
+           ===================================================== */
+
+      .philtasha-reveal {
+        margin-top: 55px;
+      }
+
+      .philtasha-label {
+        margin-bottom: 8px;
+
+        color: rgba(255, 255, 255, 0.28);
+
+        font-size: 8px;
+
+        letter-spacing: 0.3em;
+
+        text-transform: uppercase;
+      }
+
+      .philtasha-word {
+        color: rgba(255, 255, 255, 0.92);
+
+        font-family: "Caveat", cursive;
+
+        font-size: clamp(45px, 8vw, 80px);
+
+        line-height: 1;
+      }
+
+      .philtasha-word span {
+        color: #ff6f9f;
+      }
+
+      /* =====================================================
+           FINAL MESSAGE
+           ===================================================== */
+
+      .final-message {
+        max-width: 560px;
+
+        margin: 40px auto 0;
+
+        padding-top: 30px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        color: rgba(255, 255, 255, 0.42);
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: 14px;
+
+        font-style: italic;
+
+        line-height: 1.8;
+      }
+
+      /* =====================================================
+           PARTICLE CANVAS
+           ===================================================== */
+
+      #celebrationCanvas {
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 20;
+
+        width: 100%;
+
+        height: 100%;
+
+        pointer-events: none;
+      }
+
+      /* =====================================================
+           FLOATING HEARTS
+           ===================================================== */
+
+      .celebration-heart {
+        position: fixed;
+
+        z-index: 21;
+
+        bottom: -50px;
+
+        color: #ff6f9f;
+
+        font-size: 18px;
+
+        pointer-events: none;
+
+        animation: heartFloat var(--duration) ease-out forwards;
+      }
+
+      @keyframes heartFloat {
+        0% {
+          opacity: 0;
+
+          transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+        }
+
+        15% {
+          opacity: 0.8;
+        }
+
+        100% {
+          opacity: 0;
+
+          transform: translate3d(var(--x), -110vh, 0) scale(1.25)
+            rotate(var(--rotate));
+        }
+      }
+
+      /* =====================================================
+           RESTART
+           ===================================================== */
+
+      .restart-button {
+        margin-top: 35px;
+
+        border: 0;
+
+        background: transparent;
+
+        color: rgba(255, 255, 255, 0.3);
+
+        font-size: 9px;
+
+        letter-spacing: 0.18em;
+
+        text-transform: uppercase;
+
+        cursor: pointer;
+
+        transition: color 0.3s ease;
+      }
+
+      .restart-button:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* =====================================================
+           TOP NAV OVERRIDE
+           ===================================================== */
+
+      .surprise-page ~ .music-button {
+        z-index: 100;
+      }
+
+      /* =====================================================
+           MOBILE
+           ===================================================== */
+
+      @media (max-width: 650px) {
+        .surprise-stage {
+          padding: 110px 18px 80px;
+        }
+
+        .birthday-number {
+          font-size: 120px;
+        }
+
+        .birthday-reveal {
+          padding: 20px;
+        }
+
+        .reveal-subtitle {
+          font-size: 12px;
+        }
+
+        .philtasha-reveal {
+          margin-top: 40px;
+        }
+
+        .final-message {
+          margin-top: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =====================================================
+         GLOBAL EFFECTS
+         ===================================================== -->
+
+    <div class="scroll-progress"></div>
+
+    <div class="particles"></div>
+
+    <div class="floating-hearts"></div>
+
+    <div class="mouse-glow"></div>
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="site-header">
+      <a href="../index.html" class="brand"> PHILTASHA </a>
+
+      <nav class="site-nav">
+        <a href="../index.html"> Home </a>
+
+        <a href="story.html"> Our Story </a>
+
+        <a href="memories.html"> Memories </a>
+
+        <a href="letter.html"> Letter </a>
+
+        <a href="surprise.html" class="active"> Surprise </a>
+      </nav>
+    </header>
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="surprise-page" id="surprisePage">
+      <!-- =================================================
+             CELEBRATION CANVAS
+             ================================================= -->
+
+      <canvas id="celebrationCanvas"></canvas>
+
+      <!-- =================================================
+             STAGE
+             ================================================= -->
+
+      <section class="surprise-stage">
+        <div class="surprise-content">
+          <!-- =============================================
+                     INTRO
+                     ============================================= -->
+
+          <div class="surprise-intro" id="surpriseIntro">
+            <div class="surprise-eyebrow">One last thing...</div>
+
+            <h1>
+              Manna,
+
+              <em> I made this for you. </em>
+            </h1>
+
+            <p>
+              You've already seen our story, our memories and everything I
+              wanted to tell you.
+
+              <br /><br />
+
+              But I saved one little moment just for the end.
+            </p>
+
+            <button class="reveal-button" id="revealButton" type="button">
+              <span> Open your surprise </span>
+            </button>
+          </div>
+
+          <!-- =============================================
+                     BIRTHDAY REVEAL
+                     ============================================= -->
+
+          <div class="birthday-reveal" id="birthdayReveal">
+            <div class="birthday-reveal-inner">
+              <div class="reveal-date">
+                Born
+
+                <span> 15.08.2007 </span>
+
+                · Celebrating
+                <span> 15.08.2026 </span>
+              </div>
+
+              <div class="birthday-number" aria-hidden="true">19</div>
+
+              <h2>
+                Happy Birthday,
+
+                <span> Manna. </span>
+              </h2>
+
+              <p class="reveal-subtitle">
+                To the girl who became my favourite person, my favourite
+                problem, my favourite happiness and the most beautiful part of
+                my little world.
+
+                <br /><br />
+
+                May this new year of your life be softer, brighter and even more
+                beautiful than you imagine.
+              </p>
+
+              <div class="philtasha-reveal">
+                <div class="philtasha-label">Two names · One world</div>
+
+                <div class="philtasha-word">
+                  Phil
+                  <span> ♥ </span>
+                  Tasha
+                </div>
+              </div>
+
+              <div class="final-message">
+                And if I had to make this whole website again... I'd still
+                choose the same girl.
+
+                <br />
+
+                Every single time.
+              </div>
+
+              <button class="restart-button" id="restartButton" type="button">
+                Experience it again
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         MUSIC
+         ===================================================== -->
+
+    <button
+      class="music-button"
+      type="button"
+      data-music-toggle
+      aria-label="Play birthday music"
+    >
+      <span class="music-icon" data-music-icon> ▶ </span>
+
+      <span class="music-text" data-music-label> Music </span>
+    </button>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/countdown.js"></script>
+
+    <script src="../js/effects.js"></script>
+
+    <script src="../js/gallery.js"></script>
+
+    <script src="../js/music.js"></script>
+
+    <script src="../js/app.js"></script>
+
+    <!-- =====================================================
+         SURPRISE ENGINE
+         ===================================================== -->
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const page = document.getElementById("surprisePage");
+
+        const revealButton = document.getElementById("revealButton");
+
+        const restartButton = document.getElementById("restartButton");
+
+        const canvas = document.getElementById("celebrationCanvas");
+
+        const ctx = canvas.getContext("2d");
+
+        let particles = [];
+
+        let animationFrame;
+
+        /* =================================================
+                   CANVAS
+                   ================================================= */
+
+        function resizeCanvas() {
+          const ratio = window.devicePixelRatio || 1;
+
+          canvas.width = window.innerWidth * ratio;
+
+          canvas.height = window.innerHeight * ratio;
+
+          canvas.style.width = window.innerWidth + "px";
+
+          canvas.style.height = window.innerHeight + "px";
+
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+
+        resizeCanvas();
+
+        window.addEventListener("resize", resizeCanvas);
+
+        /* =================================================
+                   CONFETTI PARTICLE
+                   ================================================= */
+
+        function createParticle() {
+          return {
+            x: window.innerWidth * Math.random(),
+
+            y: -20 - Math.random() * 200,
+
+            vx: (Math.random() - 0.5) * 5,
+
+            vy: 2 + Math.random() * 5,
+
+            gravity: 0.045 + Math.random() * 0.04,
+
+            rotation: Math.random() * Math.PI,
+
+            rotationSpeed: (Math.random() - 0.5) * 0.2,
+
+            size: 4 + Math.random() * 7,
+
+            opacity: 0.7 + Math.random() * 0.3,
+
+            life: 1,
+          };
+        }
+
+        /* =================================================
+                   START CONFETTI
+                   ================================================= */
+
+        function startCelebration() {
+          particles = [];
+
+          for (let i = 0; i < 260; i++) {
+            particles.push(createParticle());
+          }
+
+          cancelAnimationFrame(animationFrame);
+
+          animateCelebration();
+
+          createHearts();
+        }
+
+        /* =================================================
+                   ANIMATE
+                   ================================================= */
+
+        function animateCelebration() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          particles.forEach((particle) => {
+            particle.x += particle.vx;
+
+            particle.y += particle.vy;
+
+            particle.vy += particle.gravity;
+
+            particle.rotation += particle.rotationSpeed;
+
+            particle.life -= 0.003;
+
+            ctx.save();
+
+            ctx.translate(particle.x, particle.y);
+
+            ctx.rotate(particle.rotation);
+
+            ctx.globalAlpha = Math.max(particle.life, 0);
+
+            ctx.fillStyle = "rgba(255,111,159,.8)";
+
+            ctx.fillRect(
+              -particle.size / 2,
+              -particle.size / 2,
+              particle.size,
+              particle.size * 1.8,
+            );
+
+            ctx.restore();
+          });
+
+          particles = particles.filter(
+            (particle) =>
+              particle.life > 0 && particle.y < window.innerHeight + 50,
+          );
+
+          if (particles.length > 0) {
+            animationFrame = requestAnimationFrame(animateCelebration);
+          }
+        }
+
+        /* =================================================
+                   HEARTS
+                   ================================================= */
+
+        function createHearts() {
+          const total = window.innerWidth < 600 ? 22 : 35;
+
+          for (let i = 0; i < total; i++) {
+            setTimeout(() => {
+              const heart = document.createElement("div");
+
+              heart.className = "celebration-heart";
+
+              heart.textContent = Math.random() > 0.35 ? "♥" : "♡";
+
+              heart.style.left = Math.random() * 100 + "vw";
+
+              heart.style.setProperty("--x", Math.random() * 180 - 90 + "px");
+
+              heart.style.setProperty(
+                "--rotate",
+                Math.random() * 100 - 50 + "deg",
+              );
+
+              heart.style.setProperty(
+                "--duration",
+                5 + Math.random() * 5 + "s",
+              );
+
+              heart.style.fontSize = 12 + Math.random() * 18 + "px";
+
+              document.body.appendChild(heart);
+
+              setTimeout(() => {
+                heart.remove();
+              }, 10000);
+            }, i * 120);
+          }
+        }
+
+        /* =================================================
+                   REVEAL
+                   ================================================= */
+
+        revealButton.addEventListener("click", () => {
+          page.classList.add("revealed");
+
+          document.body.style.overflow = "hidden";
+
+          setTimeout(() => {
+            startCelebration();
+          }, 650);
+
+          setTimeout(() => {
+            document.body.style.overflow = "";
+          }, 1500);
+        });
+
+        /* =================================================
+                   RESTART
+                   ================================================= */
+
+        restartButton.addEventListener("click", () => {
+          cancelAnimationFrame(animationFrame);
+
+          particles = [];
+
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          document
+            .querySelectorAll(".celebration-heart")
+            .forEach((heart) => heart.remove());
+
+          page.classList.remove("revealed");
+        });
+
+        /* =================================================
+                   ESCAPE
+                   ================================================= */
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            page.classList.remove("revealed");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

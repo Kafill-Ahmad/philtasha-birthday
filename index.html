@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#0b0710" />
+
+    <meta
+      name="description"
+      content="A little birthday universe made especially for Mantasha Ahmad — my Manna, my jaan, my forever."
+    />
+
+    <title>For Manna — Happy Birthday ❤️</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/heart.svg" />
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="CSS/style.css" />
+
+    <!-- Animations -->
+    <link rel="stylesheet" href="CSS/animations.css" />
+
+    <!-- Responsive -->
+    <link rel="stylesheet" href="CSS/responsive.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         PAGE LOADER
+    ====================================================== -->
+
+    <div class="page-loader" id="pageLoader">
+      <div class="loader-content">
+        <div class="loader-heart">♥</div>
+
+        <p>Something special is waiting...</p>
+
+        <span>For Mantasha Ahmad</span>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="background">
+      <div class="gradient-orb orb-one"></div>
+      <div class="gradient-orb orb-two"></div>
+      <div class="gradient-orb orb-three"></div>
+
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <!-- =====================================================
+         FLOATING MUSIC BUTTON
+    ====================================================== -->
+
+    <button
+      class="music-button"
+      id="musicButton"
+      aria-label="Play birthday music"
+    >
+      <span class="music-icon">♫</span>
+
+      <span class="music-text"> Music </span>
+    </button>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <span class="brand-symbol">♥</span>
+
+          <span class="brand-name"> PHILTASHA </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html" class="active"> Home </a>
+
+          <a href="pages/story.html"> Our Story </a>
+
+          <a href="pages/memories.html"> Memories </a>
+
+          <a href="pages/letter.html"> A Letter </a>
+
+          <a href="pages/surprise.html"> Surprise </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+      <!-- =================================================
+             HERO SECTION
+        ================================================== -->
+
+      <section class="hero-section">
+        <div class="hero-content">
+          <!-- Small Label -->
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+
+            <span> A little something for my favourite person </span>
+
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <!-- Birthday Heading -->
+
+          <h1 class="hero-title">
+            Happy Birthday,
+
+            <span class="name-gradient"> Manna </span>
+
+            <span class="heart-mark"> ♥ </span>
+          </h1>
+
+          <!-- Subtitle -->
+
+          <p class="hero-subtitle">
+            To the girl who somehow became my favourite part of every day.
+          </p>
+
+          <!-- Personal Nickname -->
+
+          <div class="nickname-card">
+            <span class="nickname-small"> She calls me </span>
+
+            <span class="nickname-main"> “Gusse Ki Dukaan” </span>
+
+            <span class="nickname-small"> and I call her </span>
+
+            <span class="nickname-main accent"> “Manna” ❤️ </span>
+          </div>
+
+          <!-- Birthday Date -->
+
+          <div class="birthday-date">
+            <div class="date-number">15</div>
+
+            <div class="date-details">
+              <span> AUGUST </span>
+
+              <span> 2007 </span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+
+          <div class="hero-actions">
+            <a href="pages/story.html" class="primary-button">
+              <span> Start Our Story </span>
+
+              <span class="button-arrow"> → </span>
+            </a>
+
+            <a href="#countdown" class="secondary-button">
+              Her Day
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- =============================================
+                 HERO IMAGE
+            ============================================== -->
+
+        <div class="hero-visual">
+          <div class="image-glow"></div>
+
+          <div class="hero-frame">
+            <div class="image-corner top-left"></div>
+            <div class="image-corner top-right"></div>
+            <div class="image-corner bottom-left"></div>
+            <div class="image-corner bottom-right"></div>
+
+            <img src="assets/images/hero.jpg" alt="Manna" class="hero-image" />
+
+            <div class="image-overlay"></div>
+
+            <div class="image-caption">
+              <span class="caption-line"></span>
+
+              <span> My Jaan </span>
+            </div>
+          </div>
+
+          <!-- Floating Heart -->
+
+          <div class="floating-element heart-one">♥</div>
+
+          <div class="floating-element heart-two">♥</div>
+
+          <div class="floating-element heart-three">✦</div>
+
+          <!-- Photo Label -->
+
+          <div class="photo-note">
+            <span class="note-dot"></span>
+
+            <span> The reason behind my smile </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             INTRODUCTION
+        ================================================== -->
+
+      <section class="intro-section">
+        <div class="section-container">
+          <div class="section-label">01 — THIS IS US</div>
+
+          <div class="intro-grid">
+            <div class="intro-heading">
+              <p class="mini-heading">Not just two people.</p>
+
+              <h2>
+                We became a little
+                <span>world</span>
+                of our own.
+              </h2>
+            </div>
+
+            <div class="intro-text">
+              <p>
+                Somewhere between the fights, the laughs, the random
+                conversations and those countless little moments... you became
+                someone I never want to imagine my life without.
+              </p>
+
+              <p>
+                You are my Manna. My jaan. And together, we are
+                <strong>Philtasha.</strong>
+              </p>
+
+              <a href="pages/story.html" class="text-link">
+                Discover our story
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             PHILTASHA
+        ================================================== -->
+
+      <section class="philtasha-section">
+        <div class="section-container">
+          <div class="philtasha-card">
+            <div class="philtasha-decoration left">✦</div>
+
+            <div class="philtasha-decoration right">✦</div>
+
+            <p class="card-overline">TWO NAMES</p>
+
+            <div class="names-combination">
+              <span> Quaphil </span>
+
+              <span class="plus"> + </span>
+
+              <span> Mantasha </span>
+            </div>
+
+            <div class="equals">=</div>
+
+            <div class="philtasha-name">PHILTASHA</div>
+
+            <p class="philtasha-description">
+              A name that exists only because there is an “us”.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             COUNTDOWN
+        ================================================== -->
+
+      <section class="countdown-section" id="countdown">
+        <div class="section-container">
+          <div class="section-label centered">02 — HER SPECIAL DAY</div>
+
+          <h2 class="section-title">
+            The countdown to
+            <span>your day</span>
+          </h2>
+
+          <p class="section-description">
+            Because someone this special deserves more than just a “Happy
+            Birthday”.
+          </p>
+
+          <div class="countdown" id="birthdayCountdown">
+            <div class="countdown-box">
+              <span class="countdown-number" id="days"> 00 </span>
+
+              <span class="countdown-label"> DAYS </span>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-box">
+              <span class="countdown-number" id="hours"> 00 </span>
+
+              <span class="countdown-label"> HOURS </span>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-box">
+              <span class="countdown-number" id="minutes"> 00 </span>
+
+              <span class="countdown-label"> MINUTES </span>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-box">
+              <span class="countdown-number" id="seconds"> 00 </span>
+
+              <span class="countdown-label"> SECONDS </span>
+            </div>
+          </div>
+
+          <div class="birthday-message" id="birthdayMessage">
+            <span class="message-heart"> ♥ </span>
+
+            <span> It's Manna's day! </span>
+
+            <span class="message-heart"> ♥ </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             MEMORY PREVIEW
+        ================================================== -->
+
+      <section class="preview-section">
+        <div class="section-container">
+          <div class="preview-header">
+            <div>
+              <div class="section-label">03 — LITTLE MOMENTS</div>
+
+              <h2 class="section-title left-align">
+                Some moments
+                <span>worth keeping.</span>
+              </h2>
+            </div>
+
+            <a href="pages/memories.html" class="outline-button">
+              View all memories
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="memory-grid">
+            <a href="pages/memories.html" class="memory-card large">
+              <img src="assets/images/photo-01.jpg" alt="Our memory" />
+
+              <div class="memory-overlay">
+                <span> memory 01 </span>
+
+                <strong> One of my favourite moments. </strong>
+              </div>
+            </a>
+
+            <a href="pages/memories.html" class="memory-card">
+              <img src="assets/images/photo-02.jpg" alt="Our memory" />
+
+              <div class="memory-overlay">
+                <span> memory 02 </span>
+
+                <strong> Just us. </strong>
+              </div>
+            </a>
+
+            <a href="pages/memories.html" class="memory-card">
+              <img src="assets/images/photo-03.jpg" alt="Our memory" />
+
+              <div class="memory-overlay">
+                <span> memory 03 </span>
+
+                <strong> A moment I would replay. </strong>
+              </div>
+            </a>
+
+            <a href="pages/memories.html" class="memory-card">
+              <img src="assets/images/photo-04.jpg" alt="Our memory" />
+
+              <div class="memory-overlay">
+                <span> memory 04 </span>
+
+                <strong> You make ordinary days special. </strong>
+              </div>
+            </a>
+
+            <a href="pages/memories.html" class="memory-card">
+              <img src="assets/images/photo-05.jpg" alt="Our memory" />
+
+              <div class="memory-overlay">
+                <span> memory 05 </span>
+
+                <strong> Forever favourite. </strong>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             LETTER PREVIEW
+        ================================================== -->
+
+      <section class="letter-preview">
+        <div class="section-container">
+          <div class="letter-card">
+            <div class="letter-icon">
+              <img src="assets/icons/heart.svg" alt="Heart" />
+            </div>
+
+            <div class="letter-content">
+              <span class="letter-label">
+                THERE'S SOMETHING I WANT TO SAY...
+              </span>
+
+              <h2>
+                A letter for
+                <span>Manna</span>
+              </h2>
+
+              <p>
+                Some things are too important to fit inside a simple birthday
+                wish.
+              </p>
+
+              <a href="pages/letter.html" class="primary-button">
+                Read my letter
+
+                <span> → </span>
+              </a>
+            </div>
+
+            <div class="letter-stamp">
+              <span> ♥ </span>
+
+              <small>
+                FOR<br />
+                MY<br />
+                JAAN
+              </small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+             FINAL SURPRISE CTA
+        ================================================== -->
+
+      <section class="surprise-section">
+        <div class="section-container">
+          <div class="surprise-content">
+            <div class="surprise-stars">✦　✧　✦</div>
+
+            <p class="surprise-overline">ONE LAST THING...</p>
+
+            <h2>
+              Manna,
+              <br />
+              <span>I made something for you.</span>
+            </h2>
+
+            <p>
+              But you'll have to open the final page to find out what it is.
+            </p>
+
+            <a href="pages/surprise.html" class="surprise-button">
+              <span class="gift-icon">🎁</span>
+
+              <span> Open Your Surprise </span>
+
+              <span> → </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="footer-heart"> ♥ </span>
+
+          <span> PHILTASHA </span>
+        </div>
+
+        <p class="footer-message">
+          Made with love, slightly too much overthinking, and a lot of love for
+          Manna.
+        </p>
+
+        <div class="footer-bottom">
+          <span> © 2026 Philtasha </span>
+
+          <span> Manna ♥ Gusse Ki Dukaan </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================
+         MUSIC
+    ====================================================== -->
+
+    <audio id="birthdayMusic" src="assets/music/manna-birthday.mp3" loop autoplay ></audio>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/main.js"></script>
+
+    <script src="../js/countdown.js"></script>
+
+    <script src="../js/effects.js"></script>
+
+    <script src="../js/music.js"></script>
+
+    <script src="../js/navigation.js"></script>
+
+    <!-- Page Loader -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          const loader = document.getElementById("pageLoader");
+
+          if (loader) {
+            loader.classList.add("hidden");
+          }
+        }, 900);
+      });
+
+      /*
+       * Birthday countdown
+       * Target: 15 August 2026
+       */
+
+      const birthdayTarget = new Date("2026-08-15T00:00:00").getTime();
+
+      function updateBirthdayCountdown() {
+        const now = new Date().getTime();
+
+        const difference = birthdayTarget - now;
+
+        if (difference <= 0) {
+          document.getElementById("days").textContent = "00";
+
+          document.getElementById("hours").textContent = "00";
+
+          document.getElementById("minutes").textContent = "00";
+
+          document.getElementById("seconds").textContent = "00";
+
+          const message = document.getElementById("birthdayMessage");
+
+          if (message) {
+            message.classList.add("show");
+          }
+
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+        const hours = Math.floor(
+          (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+
+        const minutes = Math.floor(
+          (difference % (1000 * 60 * 60)) / (1000 * 60),
+        );
+
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+
+        document.getElementById("hours").textContent = String(hours).padStart(
+          2,
+          "0",
+        );
+
+        document.getElementById("minutes").textContent = String(
+          minutes,
+        ).padStart(2, "0");
+
+        document.getElementById("seconds").textContent = String(
+          seconds,
+        ).padStart(2, "0");
+      }
+
+      updateBirthdayCountdown();
+
+      setInterval(updateBirthdayCountdown, 1000);
+
+      /*
+       * Mobile navigation fallback
+       */
+
+      const menuToggle = document.getElementById("menuToggle");
+
+      const navLinks = document.getElementById("navLinks");
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          navLinks.classList.toggle("open");
+
+          menuToggle.classList.toggle("active");
+        });
+      }
+
+      /*
+       * Smooth anchor scrolling
+       */
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          const target = document.querySelector(this.getAttribute("href"));
+
+          if (target) {
+            event.preventDefault();
+
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

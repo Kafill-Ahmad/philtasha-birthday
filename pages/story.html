@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#08070a" />
+
+    <title>Our Story — PHILTASHA</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="../CSS/style.css" />
+
+    <link rel="stylesheet" href="../CSS/responsive.css" />
+
+    <style>
+      /* =====================================================
+           STORY PAGE
+           ===================================================== */
+
+      .story-page {
+        position: relative;
+
+        min-height: 100vh;
+
+        overflow: hidden;
+
+        background: #08070a;
+      }
+
+      /* =====================================================
+           HERO
+           ===================================================== */
+
+      .story-hero {
+        min-height: 72vh;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 150px 20px 90px;
+
+        text-align: center;
+      }
+
+      .story-hero-inner {
+        width: min(850px, 100%);
+      }
+
+      .story-kicker {
+        margin-bottom: 24px;
+
+        color: rgba(255, 255, 255, 0.38);
+
+        font-size: 9px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.3em;
+
+        text-transform: uppercase;
+      }
+
+      .story-hero h1 {
+        margin: 0;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(50px, 9vw, 100px);
+
+        font-weight: 400;
+
+        line-height: 0.95;
+
+        letter-spacing: -0.05em;
+      }
+
+      .story-hero h1 em {
+        color: #ff6f9f;
+
+        font-weight: 400;
+      }
+
+      .story-hero-description {
+        max-width: 560px;
+
+        margin: 30px auto 0;
+
+        color: rgba(255, 255, 255, 0.46);
+
+        font-size: 13px;
+
+        line-height: 1.9;
+      }
+
+      /* =====================================================
+           STORY TIMELINE
+           ===================================================== */
+
+      .story-section {
+        position: relative;
+
+        padding: 40px 20px 160px;
+      }
+
+      .story-container {
+        position: relative;
+
+        width: min(900px, 100%);
+
+        margin: auto;
+      }
+
+      .story-line {
+        position: absolute;
+
+        top: 0;
+
+        bottom: 0;
+
+        left: 50%;
+
+        width: 1px;
+
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(255, 111, 159, 0.35),
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 111, 159, 0.35),
+          transparent
+        );
+
+        transform: translateX(-50%);
+      }
+
+      /* =====================================================
+           STORY ITEM
+           ===================================================== */
+
+      .story-item {
+        position: relative;
+
+        display: grid;
+
+        grid-template-columns: 1fr 70px 1fr;
+
+        align-items: center;
+
+        min-height: 280px;
+      }
+
+      .story-item + .story-item {
+        margin-top: 80px;
+      }
+
+      .story-content {
+        padding: 35px;
+
+        border: 1px solid rgba(255, 255, 255, 0.07);
+
+        background: rgba(255, 255, 255, 0.025);
+
+        transition:
+          transform 0.4s ease,
+          border-color 0.4s ease,
+          background 0.4s ease;
+      }
+
+      .story-content:hover {
+        transform: translateY(-6px);
+
+        border-color: rgba(255, 111, 159, 0.22);
+
+        background: rgba(255, 111, 159, 0.035);
+      }
+
+      .story-item:nth-child(odd) .story-content {
+        grid-column: 1;
+
+        text-align: right;
+      }
+
+      .story-item:nth-child(even) .story-content {
+        grid-column: 3;
+
+        text-align: left;
+      }
+
+      /* =====================================================
+           CENTER DOT
+           ===================================================== */
+
+      .story-dot {
+        position: relative;
+
+        z-index: 3;
+
+        grid-column: 2;
+
+        grid-row: 1;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 42px;
+
+        height: 42px;
+
+        margin: auto;
+
+        border: 1px solid rgba(255, 111, 159, 0.35);
+
+        border-radius: 50%;
+
+        background: #08070a;
+
+        color: #ff6f9f;
+
+        font-size: 11px;
+
+        box-shadow: 0 0 30px rgba(255, 111, 159, 0.08);
+      }
+
+      /* =====================================================
+           DATE
+           ===================================================== */
+
+      .story-date {
+        margin-bottom: 14px;
+
+        color: rgba(255, 111, 159, 0.75);
+
+        font-size: 8px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.24em;
+
+        text-transform: uppercase;
+      }
+
+      /* =====================================================
+           CONTENT TYPOGRAPHY
+           ===================================================== */
+
+      .story-content h2 {
+        margin: 0 0 16px;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(26px, 4vw, 38px);
+
+        font-weight: 400;
+
+        line-height: 1.1;
+      }
+
+      .story-content h2 em {
+        color: #ff6f9f;
+
+        font-style: italic;
+      }
+
+      .story-content p {
+        margin: 0;
+
+        color: rgba(255, 255, 255, 0.48);
+
+        font-size: 12px;
+
+        line-height: 1.9;
+      }
+
+      /* =====================================================
+           SPECIAL CENTER MOMENT
+           ===================================================== */
+
+      .story-special {
+        min-height: 420px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        margin: 120px auto 0;
+
+        text-align: center;
+      }
+
+      .story-special-inner {
+        width: min(700px, 100%);
+
+        padding: 50px 30px;
+
+        border-top: 1px solid rgba(255, 111, 159, 0.18);
+
+        border-bottom: 1px solid rgba(255, 111, 159, 0.18);
+      }
+
+      .story-special-small {
+        margin-bottom: 18px;
+
+        color: rgba(255, 111, 159, 0.72);
+
+        font-size: 8px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.3em;
+
+        text-transform: uppercase;
+      }
+
+      .story-special h2 {
+        margin: 0;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(35px, 6vw, 62px);
+
+        font-weight: 400;
+
+        line-height: 1;
+      }
+
+      .story-special h2 span {
+        color: #ff6f9f;
+
+        font-style: italic;
+      }
+
+      .story-special p {
+        max-width: 520px;
+
+        margin: 24px auto 0;
+
+        color: rgba(255, 255, 255, 0.42);
+
+        font-size: 12px;
+
+        line-height: 1.9;
+      }
+
+      /* =====================================================
+           NICKNAMES
+           ===================================================== */
+
+      .nicknames {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 12px;
+
+        margin-top: 35px;
+      }
+
+      .nickname {
+        padding: 10px 18px;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        border-radius: 999px;
+
+        color: rgba(255, 255, 255, 0.62);
+
+        font-family: "Caveat", cursive;
+
+        font-size: 18px;
+      }
+
+      .nickname:first-child {
+        color: #ff6f9f;
+
+        border-color: rgba(255, 111, 159, 0.22);
+      }
+
+      /* =====================================================
+           END SECTION
+           ===================================================== */
+
+      .story-end {
+        padding: 100px 20px 150px;
+
+        text-align: center;
+      }
+
+      .story-end-line {
+        width: 70px;
+
+        height: 1px;
+
+        margin: 0 auto 30px;
+
+        background: rgba(255, 111, 159, 0.45);
+      }
+
+      .story-end h2 {
+        margin: 0;
+
+        color: #fff;
+
+        font-family: "Playfair Display", Georgia, serif;
+
+        font-size: clamp(36px, 6vw, 65px);
+
+        font-weight: 400;
+      }
+
+      .story-end h2 em {
+        color: #ff6f9f;
+      }
+
+      .story-end p {
+        margin: 20px auto 0;
+
+        color: rgba(255, 255, 255, 0.38);
+
+        font-size: 11px;
+
+        letter-spacing: 0.05em;
+      }
+
+      /* =====================================================
+           MOBILE
+           ===================================================== */
+
+      @media (max-width: 700px) {
+        .story-hero {
+          min-height: 65vh;
+
+          padding: 130px 20px 70px;
+        }
+
+        .story-section {
+          padding: 20px 16px 100px;
+        }
+
+        .story-line {
+          left: 18px;
+        }
+
+        .story-item {
+          display: block;
+
+          min-height: auto;
+
+          padding-left: 45px;
+        }
+
+        .story-item + .story-item {
+          margin-top: 35px;
+        }
+
+        .story-dot {
+          position: absolute;
+
+          top: 25px;
+
+          left: -18px;
+
+          width: 36px;
+
+          height: 36px;
+        }
+
+        .story-item:nth-child(odd) .story-content,
+        .story-item:nth-child(even) .story-content {
+          text-align: left;
+        }
+
+        .story-content {
+          padding: 28px 23px;
+        }
+
+        .story-special {
+          margin-top: 90px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =====================================================
+         LOADER
+         ===================================================== -->
+
+    <div class="page-loader">
+      <div class="loader-content">
+        <div class="loader-logo">PHILTASHA</div>
+
+        <div class="loader-line"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         EFFECTS
+         ===================================================== -->
+
+    <div class="scroll-progress"></div>
+
+    <div class="particles"></div>
+
+    <div class="floating-hearts"></div>
+
+    <div class="mouse-glow"></div>
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="navbar">
+      <a href="../index.html" class="brand"> PHILTASHA </a>
+
+      <nav class="nav-links">
+        <a href="../index.html"> Home </a>
+
+        <a href="story.html" class="active"> Our Story </a>
+
+        <a href="memories.html"> Memories </a>
+
+        <a href="letter.html"> Letter </a>
+
+        <a href="surprise.html"> Surprise </a>
+      </nav>
+
+      <button class="mobile-menu" type="button" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="story-page">
+      <!-- =================================================
+             HERO
+             ================================================= -->
+
+      <section class="story-hero">
+        <div class="story-hero-inner" data-reveal>
+          <div class="story-kicker">Two people · One little universe</div>
+
+          <h1>
+            This is
+
+            <em> our story. </em>
+          </h1>
+
+          <p class="story-hero-description">
+            There are some stories that are written in books. Ours is written in
+            little moments, random conversations, silly fights, smiles, memories
+            and two people who somehow became
+
+            <strong> PHILTASHA. </strong>
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================
+             TIMELINE
+             ================================================= -->
+
+      <section class="story-section">
+        <div class="story-container">
+          <div class="story-line"></div>
+
+          <!-- =============================================
+                     ITEM 01
+                     ============================================= -->
+
+          <article class="story-item" data-reveal>
+            <div class="story-content">
+              <div class="story-date">Chapter 01</div>
+
+              <h2>
+                Then there was
+
+                <em> you. </em>
+              </h2>
+
+              <p>
+                Somewhere along the way, you stopped being just another person
+                in my life. You became someone whose messages could change my
+                mood, whose smile could make an ordinary day feel different.
+              </p>
+            </div>
+
+            <div class="story-dot">♥️</div>
+          </article>
+
+          <!-- =============================================
+                     ITEM 02
+                     ============================================= -->
+
+          <article class="story-item" data-reveal>
+            <div class="story-content">
+              <div class="story-date">Chapter 02</div>
+
+              <h2>
+                Manna
+
+                <em> happened. </em>
+              </h2>
+
+              <p>
+                And suddenly there was this girl who could be adorable one
+                second and completely impossible the next. Somehow, both
+                versions became equally special.
+              </p>
+            </div>
+
+            <div class="story-dot">✦</div>
+          </article>
+
+          <!-- =============================================
+                     ITEM 03
+                     ============================================= -->
+
+          <article class="story-item" data-reveal>
+            <div class="story-content">
+              <div class="story-date">Chapter 03</div>
+
+              <h2>
+                And I became
+
+                <em> Gusse Ki Dukaan. </em>
+              </h2>
+
+              <p>
+                I don't know exactly when this happened. But apparently I earned
+                a permanent title. And honestly, coming from you, I'll happily
+                keep it.
+              </p>
+            </div>
+
+            <div class="story-dot">♡</div>
+          </article>
+
+          <!-- =============================================
+                     ITEM 04
+                     ============================================= -->
+
+          <article class="story-item" data-reveal>
+            <div class="story-content">
+              <div class="story-date">Chapter 04</div>
+
+              <h2>
+                Little moments.
+
+                <em> Big memories. </em>
+              </h2>
+
+              <p>
+                Maybe it isn't one huge moment that makes our story special.
+                Maybe it's all those tiny things that nobody else would
+                understand. The jokes. The arguments. The random talks. The
+                little memories.
+              </p>
+            </div>
+
+            <div class="story-dot">∞</div>
+          </article>
+
+          <!-- =============================================
+                     SPECIAL
+                     ============================================= -->
+
+          <section class="story-special" data-reveal>
+            <div class="story-special-inner">
+              <div class="story-special-small">Our favourite combination</div>
+
+              <h2>
+                Phil
+
+                <span> ♥ </span>
+
+                Tasha
+              </h2>
+
+              <p>
+                Two names. Two personalities. One slightly chaotic, ridiculously
+                cute little universe.
+              </p>
+
+              <div class="nicknames">
+                <div class="nickname">Manna</div>
+
+                <div class="nickname">Gusse Ki Dukaan</div>
+
+                <div class="nickname">Philtasha</div>
+
+                <div class="nickname">Meri Jaan</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- =================================================
+             END
+             ================================================= -->
+
+      <section class="story-end" data-reveal>
+        <div class="story-end-line"></div>
+
+        <h2>
+          And this is only
+
+          <em> the beginning. </em>
+        </h2>
+
+        <p>More memories · More birthdays · More chapters · More us</p>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         MUSIC
+         ===================================================== -->
+
+    <button
+      class="music-button"
+      type="button"
+      data-music-toggle
+      aria-label="Play music"
+    >
+      <span class="music-icon" data-music-icon> ▶ </span>
+
+      <span class="music-text" data-music-label> Music </span>
+    </button>
+
+    <!-- =====================================================
+         BACK TO TOP
+         ===================================================== -->
+
+    <button type="button" data-back-to-top aria-label="Back to top">↑</button>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/countdown.js"></script>
+
+    <script src="../js/effects.js"></script>
+
+    <script src="../js/gallery.js"></script>
+
+    <script src="../js/music.js"></script>
+
+    <script src="../js/app.js"></script>
+  </body>
+</html>
